@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Immaculate Mobile Detailing LLC | Luxury Auto Detailing &amp; Ceramic Coating in Tampa, FL</title>
+  <meta name="description" content="Immaculate Mobile Detailing LLC provides showroom-grade mobile &amp; studio auto detailing, paint correction, and ceramic coating in Tampa, FL. Get an instant quote 24/7." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07090C;
+      --bg-elev: #0E1218;
+      --bg-card: #121720;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --gold: #DFBA5E;
+      --gold-bright: #F4D88A;
+      --text: #F5F7FA;
+      --muted: #9AA3B2;
+      --success: #2DD4BF;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; letter-spacing: -0.02em; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Preview top ribbon */
+    .preview-ribbon {
+      background: linear-gradient(90deg, #111622, #1D1810, #111622);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: #E7DEC8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .preview-ribbon strong { color: var(--gold-bright); }
+    .preview-ribbon a {
+      background: var(--gold);
+      color: #090B0E;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .preview-ribbon a:hover { background: var(--gold-bright); transform: translateY(-1px); }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 9, 12, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+    }
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-bright), #9D7926);
+      color: #07090C;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 4px 20px rgba(223, 186, 94, 0.25);
+    }
+    nav { display: flex; gap: 28px; align-items: center; }
+    nav a { color: var(--muted); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    nav a:hover { color: var(--text); }
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #07090C;
+      box-shadow: 0 8px 28px rgba(223, 186, 94, 0.22);
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(223, 186, 94, 0.34); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 88px 24px 96px;
+      background:
+        radial-gradient(circle at 75% 20%, rgba(223, 186, 94, 0.16), transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(56, 189, 248, 0.08), transparent 45%),
+        linear-gradient(180deg, rgba(7, 9, 12, 0.72) 0%, rgba(7, 9, 12, 0.96) 100%),
+        url('https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .badge-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(223, 186, 94, 0.1);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 60px);
+      line-height: 1.07;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, #FFF4D4, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p.lead {
+      font-size: 17px;
+      color: #CBD3DF;
+      max-width: 560px;
+      margin-bottom: 32px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .trust-strip div strong { display: block; color: var(--text); font-size: 18px; font-family: 'Outfit', sans-serif; }
+
+    /* Hero Quick AI Card */
+    .hero-ai-card {
+      background: rgba(14, 18, 24, 0.88);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+    .ai-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ai-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(45, 212, 191, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+    }
+    .chat-box {
+      height: 245px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+      margin-bottom: 12px;
+    }
+    .msg {
+      max-width: 88%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: #18202C;
+      border: 1px solid var(--border);
+      color: #E7ECF3;
+      border-bottom-left-radius: 4px;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #090B0E;
+      font-weight: 600;
+      border-bottom-right-radius: 4px;
+    }
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #D5DCE6;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: var(--gold); color: var(--gold-bright); }
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+    }
+    .chat-input-row input {
+      flex: 1;
+      background: #0A0D12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .chat-input-row input:focus { border-color: var(--gold); }
+
+    /* Sections */
+    section { padding: 84px 24px; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 48px;
+    }
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .section-head h2 { font-size: clamp(28px, 3.6vw, 42px); margin-bottom: 12px; }
+    .section-head p { color: var(--muted); font-size: 15.5px; }
+
+    /* Vehicle Selector */
+    .size-toggle {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 5px;
+      margin: 0 auto 40px;
+      gap: 6px;
+    }
+    .size-wrap { text-align: center; }
+    .size-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .size-btn.active {
+      background: var(--gold);
+      color: #07090C;
+    }
+
+    /* Pricing Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(223, 186, 94, 0.35); }
+    .card.featured {
+      background: linear-gradient(180deg, rgba(223, 186, 94, 0.09), var(--bg-card) 42%);
+      border-color: var(--border-gold);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      right: 22px;
+      background: var(--gold);
+      color: #07090C;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .price {
+      font-family: 'Outfit', sans-serif;
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin: 14px 0 6px;
+    }
+    .price small { font-size: 14px; font-weight: 500; color: var(--muted); }
+    .card ul {
+      list-style: none;
+      margin: 20px 0 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .card ul li {
+      font-size: 14px;
+      color: #D2DAE6;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .card ul li::before {
+      content: "✓";
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    /* Gallery / Process */
+    .alt-bg { background: var(--bg-elev); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .showcase-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .showcase-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .showcase-item:hover img { transform: scale(1.04); }
+    .showcase-cap { padding: 18px; }
+    .showcase-cap h4 { font-size: 17px; margin-bottom: 4px; }
+    .showcase-cap p { font-size: 13.5px; color: var(--muted); }
+
+    /* Reviews */
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .stars { color: var(--gold); letter-spacing: 2px; margin-bottom: 12px; font-size: 15px; }
+    .review-card p { font-size: 14.5px; color: #D7DFEA; margin-bottom: 16px; }
+    .reviewer { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    /* Booking Form */
+    .booking-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 40px;
+    }
+    .form-grid { display: grid; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+    input, select, textarea {
+      width: 100%;
+      background: #0A0D12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    .form-success {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: #99F6E4;
+      font-size: 14px;
+    }
+
+    footer {
+      padding: 40px 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 920px) {
+      .hero-inner, .grid-3, .showcase-grid, .booking-wrap { grid-template-columns: 1fr; }
+      nav { display: none; }
+      .hero { padding: 56px 18px 64px; }
+      .booking-wrap { padding: 24px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-ribbon">
+    <span>✨ Exclusive Redesign Preview for <strong>Immaculate Mobile Detailing LLC</strong> (Tampa, FL) • Built by Velora Craft</span>
+    <a href="mailto:hello.veloracraft@gmail.com?subject=Claim%20Website%20Preview%20for%20Immaculate Mobile Detailing LLC&body=Hi%20Velora Craft%2C%20I%20saw%20the%20demo%20for%20Immaculate Mobile Detailing LLC%20and%20would%20like%20to%20launch%20it%20on%20my%20domain.">Launch This Site ($350 One-Time)</a>
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark">I</span>
+        <span>Immaculate Mobile Detailing LLC</span>
+      </a>
+      <nav>
+        <a href="#packages">Packages</a>
+        <a href="#work">Our Work</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#book">Book Online</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="tel:8133789781" class="btn btn-ghost">📞 (813) 378-9781</a>
+        <a href="#book" class="btn btn-gold">Instant Booking</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badge-rating">★★★★★ Trusted Local Auto Detailing &amp; Ceramic Specialist in Tampa, FL</div>
+        <h1>Showroom-Grade <span>Auto Detailing &amp; Ceramic Coating</span> in Tampa, FL.</h1>
+        <p class="lead">
+          Immaculate Mobile Detailing LLC restores deep mirror gloss, protects your paint against UV &amp; road grime, and delivers spotless interiors — with convenient online booking and instant 24/7 quotes.
+        </p>
+        <div class="hero-actions">
+          <a href="#book" class="btn btn-gold">Book Your Detail Now →</a>
+          <a href="#packages" class="btn btn-ghost">View Transparent Pricing</a>
+        </div>
+        <div class="trust-strip">
+          <div><strong>5-Star</strong>Craftsmanship</div>
+          <div><strong>100%</strong>Insured &amp; Certified</div>
+          <div><strong>24/7</strong>AI Instant Quotes</div>
+          <div><strong>Same-Week</strong>Appointments in Tampa, FL</div>
+        </div>
+      </div>
+
+      <div class="hero-ai-card">
+        <div class="ai-header">
+          <div class="ai-status">
+            <span class="pulse-dot"></span>
+            <div>
+              <div style="font-weight:700;font-size:15px;">Immaculate Mobile Detailing LLC AI Concierge</div>
+              <div style="font-size:12px;color:var(--muted);">Online 24/7 • Instant Quotes &amp; Booking</div>
+            </div>
+          </div>
+          <span style="font-size:11px;color:var(--gold);border:1px solid var(--border-gold);padding:3px 8px;border-radius:999px;">LIVE DEMO</span>
+        </div>
+
+        <div class="chat-box" id="chatBox">
+          <div class="msg bot">
+            Hi! Welcome to <strong>Immaculate Mobile Detailing LLC</strong> in Tampa, FL. I can give you an instant detailing quote or lock in an appointment in under 60 seconds. What vehicle are we working on?
+          </div>
+        </div>
+
+        <div class="quick-chips">
+          <button class="chip" onclick="sendQuick('How much is ceramic coating for an SUV?')">Ceramic Coating SUV</button>
+          <button class="chip" onclick="sendQuick('Full interior & exterior detail price?')">Full Detail Price</button>
+          <button class="chip" onclick="sendQuick('Do you remove pet hair & odors?')">Pet Hair &amp; Odors</button>
+          <button class="chip" onclick="sendQuick('I want to book an appointment this week')">Book This Week</button>
+        </div>
+
+        <div class="chat-input-row">
+          <input id="chatInput" type="text" placeholder="Ask about pricing, ceramic coating, availability..." onkeydown="if(event.key==='Enter') sendUserMsg()" />
+          <button class="btn btn-gold" style="padding:10px 16px;" onclick="sendUserMsg()">Send</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Transparent Packages</div>
+        <h2>Tailored Detailing for Every Vehicle</h2>
+        <p>Select your vehicle size below for instant upfront pricing. No hidden fees — just flawless results.</p>
+      </div>
+
+      <div class="size-wrap">
+        <div class="size-toggle">
+          <button class="size-btn active" onclick="setSize('sedan', this)">Coupe / Sedan</button>
+          <button class="size-btn" onclick="setSize('suv', this)">SUV / Crossover</button>
+          <button class="size-btn" onclick="setSize('truck', this)">Truck / XL SUV</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Interior Showroom Reset</h3>
+          <p style="color:var(--muted);font-size:14px;">Deep steam sanitization &amp; stain extraction</p>
+          <div class="price" id="p-int">$189 <small>est.</small></div>
+          <ul>
+            <li>Deep vacuum &amp; crevice blowout</li>
+            <li>Hot water carpet &amp; upholstery extraction</li>
+            <li>Steam sanitization of vents, dash &amp; console</li>
+            <li>Premium matte UV leather &amp; trim conditioning</li>
+            <li>Streak-free interior glass &amp; odor neutralizer</li>
+          </ul>
+          <a href="#book" class="btn btn-ghost" onclick="preselectService('Interior Showroom Reset')">Book Interior Reset</a>
+        </div>
+
+        <div class="card featured">
+          <span class="popular-tag">Most Popular</span>
+          <h3>Signature Full Detail</h3>
+          <p style="color:var(--muted);font-size:14px;">Complete inside-and-out restoration + 6-mo sealant</p>
+          <div class="price" id="p-full">$299 <small>est.</small></div>
+          <ul>
+            <li>Everything in Interior Showroom Reset</li>
+            <li>pH-neutral foam bath &amp; 2-bucket hand wash</li>
+            <li>Iron decontamination &amp; clay bar treatment</li>
+            <li>Deep wheel barrel, caliper &amp; tire dressing</li>
+            <li>6-month SiO2 ceramic paint sealant gloss boost</li>
+          </ul>
+          <a href="#book" class="btn btn-gold" onclick="preselectService('Signature Full Detail')">Book Full Detail →</a>
+        </div>
+
+        <div class="card">
+          <h3>Paint Correction &amp; Ceramic</h3>
+          <p style="color:var(--muted);font-size:14px;">Swirl removal + multi-year hydrophobic shield</p>
+          <div class="price" id="p-cer">$799 <small>starting</small></div>
+          <ul>
+            <li>Full decontamination wash &amp; clay bar prep</li>
+            <li>1-stage machine polish (removes 70–85% swirls)</li>
+            <li>IPA panel wipe for maximum ceramic bond</li>
+            <li>3-to-5 year pro-grade 9H Ceramic Coating</li>
+            <li>Extreme hydrophobic gloss &amp; UV protection</li>
+          </ul>
+          <a href="#book" class="btn btn-ghost" onclick="preselectService('Paint Correction & Ceramic Coating')">Request Ceramic Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Obsessive Craftsmanship</div>
+        <h2>Why Tampa, FL Drivers Trust Immaculate Mobile Detailing LLC</h2>
+        <p>Every panel, stitch, and wheel barrel receives meticulous attention using pH-balanced, paint-safe products.</p>
+      </div>
+      <div class="showcase-grid">
+        <div class="showcase-item">
+          <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=80" alt="Foam wash exterior detailing" />
+          <div class="showcase-cap">
+            <h4>Scratch-Free Foam &amp; Hand Wash</h4>
+            <p>Safe multi-stage wash process that eliminates swirl marks caused by tunnel car washes.</p>
+          </div>
+        </div>
+        <div class="showcase-item">
+          <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80" alt="Machine paint correction and polishing" />
+          <div class="showcase-cap">
+            <h4>Mirror-Finish Paint Correction</h4>
+            <p>Precision machine polishing removes oxidation, water spots, and micro-scratches.</p>
+          </div>
+        </div>
+        <div class="showcase-item">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Luxury vehicle ceramic protection" />
+          <div class="showcase-cap">
+            <h4>Long-Term Ceramic Protection</h4>
+            <p>Locks in showroom depth while repelling water, mud, bird droppings, and UV fade.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Verified Local Reputation</div>
+        <h2>Trusted by Tampa, FL Drivers</h2>
+        <p>See why vehicle owners across Tampa, FL come back to Immaculate Mobile Detailing LLC again and again.</p>
+      </div>
+      <div class="grid-3">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"My black SUV looks better than the day I drove it off the dealership lot. Swirl marks are completely gone and water beads right off after the ceramic coating."</p>
+          <div class="reviewer">— Marcus T., Tampa, FL</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Super easy booking and they didn't miss a single corner inside. Coffee stains and dog hair vanished completely. Worth every penny."</p>
+          <div class="reviewer">— Sarah L., Tampa, FL</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Professional, punctual, and obsessed with details. Hands down the best detailing team in Tampa, FL. Already booked my wife's car for next week."</p>
+          <div class="reviewer">— David R., Tampa, FL</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="alt-bg">
+    <div class="container">
+      <div class="booking-wrap">
+        <div>
+          <div class="eyebrow">60-Second Request</div>
+          <h2 style="font-size:34px;margin-bottom:14px;">Book Your Detail with Immaculate Mobile Detailing LLC</h2>
+          <p style="color:var(--muted);margin-bottom:24px;">
+            Lock in your preferred day and get a confirmed quote fast. Prefer to call or text? Reach us directly anytime.
+          </p>
+          <div style="display:grid;gap:14px;font-size:15px;">
+            <div>📍 <strong>Service Area:</strong> Tampa, FL, USA &amp; surrounding areas</div>
+            <div>📞 <strong>Direct Line:</strong> <a href="tel:8133789781" style="color:var(--gold-bright);font-weight:600;">(813) 378-9781</a></div>
+            <div>⏰ <strong>Hours:</strong> Mon–Sat 8:00 AM – 6:30 PM • 24/7 Online Booking</div>
+          </div>
+        </div>
+
+        <form class="form-grid" onsubmit="handleBooking(event)">
+          <div class="form-row">
+            <div>
+              <label>Your Name</label>
+              <input id="b-name" required placeholder="John Miller" />
+            </div>
+            <div>
+              <label>Phone Number</label>
+              <input id="b-phone" required placeholder="(555) 123-4567" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label>Vehicle Make &amp; Model</label>
+              <input id="b-car" required placeholder="e.g. 2023 BMW X5" />
+            </div>
+            <div>
+              <label>Preferred Service</label>
+              <select id="b-service">
+                <option>Signature Full Detail</option>
+                <option>Paint Correction &amp; Ceramic Coating</option>
+                <option>Interior Showroom Reset</option>
+                <option>Custom / Fleet Quote</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label>Preferred Day / Notes</label>
+            <textarea id="b-notes" rows="2" placeholder="e.g. Friday morning, light pet hair in trunk..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%;padding:14px;">Confirm Instant Quote &amp; Booking →</button>
+          <div class="form-success" id="bookingSuccess"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div style="margin-bottom:8px;color:var(--text);font-weight:600;">Immaculate Mobile Detailing LLC • Tampa, FL, USA</div>
+      <div>Concept preview crafted by <strong>Velora Craft</strong> (<a href="mailto:hello.veloracraft@gmail.com" style="color:var(--gold);">hello.veloracraft@gmail.com</a>)</div>
+    </div>
+  </footer>
+
+  <script>
+    const SHOP_NAME = "Immaculate Mobile Detailing LLC";
+    const SHOP_CITY = "Tampa, FL";
+    const SHOP_PHONE = "(813) 378-9781";
+    const CURR = "$";
+
+    const PRICES = {
+      sedan: { int: CURR + "189", full: CURR + "299", cer: CURR + "799" },
+      suv:   { int: CURR + "229", full: CURR + "349", cer: CURR + "949" },
+      truck: { int: CURR + "259", full: CURR + "389", cer: CURR + "1,099" }
+    };
+
+    function setSize(size, btn) {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('p-int').innerHTML = PRICES[size].int + ' <small>est.</small>';
+      document.getElementById('p-full').innerHTML = PRICES[size].full + ' <small>est.</small>';
+      document.getElementById('p-cer').innerHTML = PRICES[size].cer + ' <small>starting</small>';
+    }
+
+    function preselectService(svc) {
+      const sel = document.getElementById('b-service');
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].text === svc) sel.selectedIndex = i;
+      }
+    }
+
+    function appendMsg(text, who) {
+      const box = document.getElementById('chatBox');
+      const div = document.createElement('div');
+      div.className = 'msg ' + who;
+      div.innerHTML = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function generateAIReply(input) {
+      const q = input.toLowerCase();
+      const isSuv = q.includes('suv') || q.includes('crossover') || q.includes('x5') || q.includes('rav4') || q.includes('jeep');
+      const isTruck = q.includes('truck') || q.includes('f150') || q.includes('f-150') || q.includes('ram') || q.includes('silverado') || q.includes('suburban');
+      const sizeKey = isTruck ? 'truck' : (isSuv ? 'suv' : 'sedan');
+      const sizeLabel = isTruck ? 'Truck / XL SUV' : (isSuv ? 'SUV / Crossover' : 'Sedan / Coupe');
+
+      if (q.includes('ceramic') || q.includes('coating') || q.includes('paint') || q.includes('swirl') || q.includes('scratch')) {
+        return `For a <strong>${sizeLabel}</strong>, our Paint Correction + 9H Ceramic Coating starts at <strong>${PRICES[sizeKey].cer}</strong> (includes full decon wash, 1-stage polish &amp; multi-year hydrophobic shield). Want me to reserve a slot in ${SHOP_CITY} this week?`;
+      }
+      if (q.includes('pet') || q.includes('dog') || q.includes('hair') || q.includes('odor') || q.includes('smoke') || q.includes('stain')) {
+        return `Yes! We specialize in deep pet hair removal, hot-water stain extraction, and ozone odor neutralization. Interior Reset starts at <strong>${PRICES[sizeKey].int}</strong> for a ${sizeLabel}. Would you like to book it below or call <strong>${SHOP_PHONE}</strong>?`;
+      }
+      if (q.includes('interior')) {
+        return `Our Interior Showroom Reset for a <strong>${sizeLabel}</strong> is <strong>${PRICES[sizeKey].int}</strong> — includes deep vacuum, steam sanitization, carpet extraction, and matte UV leather conditioning. Ready to pick a day?`;
+      }
+      if (q.includes('price') || q.includes('cost') || q.includes('how much') || q.includes('full') || q.includes('quote')) {
+        return `Here are instant estimates for a <strong>${sizeLabel}</strong> at ${SHOP_NAME}:<br>• Interior Reset: <strong>${PRICES[sizeKey].int}</strong><br>• Signature Full Detail: <strong>${PRICES[sizeKey].full}</strong><br>• Ceramic Coating: <strong>${PRICES[sizeKey].cer}+</strong><br>Tell me your vehicle &amp; preferred day and I'll hold your spot!`;
+      }
+      if (q.includes('book') || q.includes('appointment') || q.includes('available') || q.includes('week') || q.includes('tomorrow') || q.includes('today')) {
+        return `We have same-week openings in <strong>${SHOP_CITY}</strong>! Click <a href="#book" style="color:var(--gold-bright);text-decoration:underline;">Book Online below</a> to lock in your exact time in 30 seconds, or call/text us directly at <strong>${SHOP_PHONE}</strong>.`;
+      }
+      if (q.includes('where') || q.includes('location') || q.includes('hour') || q.includes('open') || q.includes('mobile')) {
+        return `${SHOP_NAME} serves all of <strong>${SHOP_CITY}</strong> and nearby neighborhoods, Mon–Sat 8:00 AM – 6:30 PM. Reach us anytime at <strong>${SHOP_PHONE}</strong> or drop your vehicle below for an instant quote.`;
+      }
+      return `Great question! At <strong>${SHOP_NAME}</strong>, our Signature Full Detail starts at <strong>$299</strong> (sedans) / <strong>$349</strong> (SUVs), and Ceramic Coating starts at <strong>$799</strong>. Tell me your vehicle type (Sedan, SUV, or Truck) or tap <em>Book Online</em> below for a fast exact quote!`;
+    }
+
+    function sendUserMsg() {
+      const inp = document.getElementById('chatInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      appendMsg(val.replace(/</g, '&lt;'), 'user');
+      inp.value = '';
+      setTimeout(() => appendMsg(generateAIReply(val), 'bot'), 320);
+    }
+
+    function sendQuick(text) {
+      document.getElementById('chatInput').value = text;
+      sendUserMsg();
+    }
+
+    function handleBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('b-name').value;
+      const car = document.getElementById('b-car').value;
+      const svc = document.getElementById('b-service').value;
+      const el = document.getElementById('bookingSuccess');
+      el.style.display = 'block';
+      el.innerHTML = `✅ <strong>Request Received!</strong> Thank you, ${name.replace(/</g, '&lt;')}. Your <strong>${svc}</strong> request for your <strong>${car.replace(/</g, '&lt;')}</strong> has been logged for ${SHOP_NAME}. (In the live version, this sends instant SMS + Email alerts directly to the shop owner.)`;
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
